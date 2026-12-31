@@ -304,8 +304,8 @@ main.hn:has(.fab){padding-bottom:190px}.bdg{font-size:.74rem}
 #splash{transition:opacity .45s,transform .45s}#splash.out{transform:scale(1.14)}
 *{-webkit-tap-highlight-color:transparent}button:focus:not(:focus-visible){outline:none}
 .ctop{display:flex;justify-content:space-between;align-items:center}
-.nav[hidden]{display:none}.nav .pill{transition:transform .6s cubic-bezier(.34,1.35,.5,1)}.nav.move .pill{animation:stretch .6s ease}@keyframes stretch{45%{scale:1.18 .88}}.nav.drag .pill{animation:none;transition:none}
-.nav button[aria-pressed=true]>svg,.nav button[aria-pressed=true]>.pigi{animation:hop .8s cubic-bezier(.3,1.5,.5,1) .2s}@keyframes hop{35%{transform:translateY(-8px) scale(1.2)}65%{transform:translateY(1px) scale(.95)}}
+.nav[hidden]{display:none}.nav .pill{transition:transform .4s cubic-bezier(.34,1.35,.5,1)}.nav.move .pill{animation:stretch .4s ease}@keyframes stretch{45%{scale:1.18 .88}}.nav.drag .pill{animation:none;transition:none}
+.nav button[aria-pressed=true]>svg,.nav button[aria-pressed=true]>.pigi{animation:hop .8s cubic-bezier(.3,1.5,.5,1) .1s}@keyframes hop{35%{transform:translateY(-8px) scale(1.2)}65%{transform:translateY(1px) scale(.95)}}
 .sk{display:block;flex:none;background:linear-gradient(100deg,#EAE4CF 30%,#F8F5E8 50%,#EAE4CF 70%) 0 0/220% 100%;animation:shim 1.1s linear infinite}
 .hd2 .sk{background-image:linear-gradient(100deg,rgba(255,255,255,.13) 30%,rgba(255,255,255,.32) 50%,rgba(255,255,255,.13) 70%)}
 @keyframes shim{from{background-position:120% 0}to{background-position:-20% 0}}
@@ -553,7 +553,7 @@ function paint(){FRESH=true;render();FRESH=false;scrollTo(0,0);enter()}
 function go(s){
   closeMenu();clearTimeout(SKT);const o=TABS.indexOf(S.screen),nx=TABS.indexOf(s);S.screen=s;app.className="";
   if(o>=0&&nx>=0&&o!=nx&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
-    document.documentElement.classList.add("hm");tabAnim();app.className="hn skel";app.innerHTML=skeleton(s);scrollTo(0,0);SKT=setTimeout(paint,950)}
+    document.documentElement.classList.add("hm");tabAnim();app.className="hn skel";app.innerHTML=skeleton(s);scrollTo(0,0);SKT=setTimeout(paint,520)}
   else paint();
 }
 function render(){render0();tabAnim()}
