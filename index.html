@@ -352,12 +352,12 @@ const goalV=()=>{const n=Math.floor(parseFloat(W.goal));return n>=100&&n<=1e6?n:
 /* Divide a meta em notas misturadas que somam exatamente o valor */
 function mix(G0){
   const r=G0%10,x=r==1?[5,2,2,2]:r==3?[5,2,2,2,2]:r==5?[5]:r==7?[5,2]:r==9?[5,2,2]:Array(r/2).fill(2),G=G0-(r==1?11:r==3?13:r);
-  const N=G>=20000?[200,100,50,20,10,5,2]:[100,50,20,10,5,2];
+  const N=G0>=10000?[200,100,50,20,10,5,2]:[100,50,20,10,5,2];
   const avg=Math.max(4,Math.min(Math.min(190,Math.max(33,G/350)),G/8));
   const sh=p=>{const w=N.map(d=>Math.pow(d,p)),s=w.reduce((a,b)=>a+b);return w.map(x=>x/s)};
   const mean=p=>1/sh(p).reduce((a,s,i)=>a+s/N[i],0);
   let lo=-1,hi=8;for(let k=0;k<30;k++){const m=(lo+hi)/2;mean(m)<avg?lo=m:hi=m}
-  const s=sh(lo);let rem=G;const cnt=N.map((d,i)=>{let c=Math.floor(G*s[i]/d);if(d==5)c-=c%2;if(d==2)c-=c%5;rem-=c*d;return c});
+  const W={200:20,100:24,50:20,20:14,10:10,5:6,2:6},mw=N.reduce((a,d)=>a+(W[d]||0)*d,0)/100;const s=G0>=10000?N.map(d=>W[d]*d/100/mw):sh(lo);let rem=G;const cnt=N.map((d,i)=>{let c=Math.floor(G*s[i]/d);if(d==5)c-=c%2;if(d==2)c-=c%5;rem-=c*d;return c});
   N.forEach((d,i)=>{if(d>=10){const c=Math.floor(rem/d);cnt[i]+=c;rem-=c*d}});
   const v=[...x];N.forEach((d,i)=>{for(let k=0;k<cnt[i];k++)v.push(d)});
   for(let i=v.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[v[i],v[j]]=[v[j],v[i]]}
@@ -580,7 +580,7 @@ function wiz(){
 function chk(){
   const st=W.step,b=$("#nx");if(!b)return;
   if(st==0){const g=goalV(),raw=parseFloat(W.goal);b.disabled=!g;
-    $("#hint").textContent=!W.goal?"":raw<100?"O mínimo é R$ 100.":raw>1e6?"O máximo é R$ 1.000.000.":raw!=g?"Vamos usar "+brl(g)+" (só valores inteiros).":"Serão cerca de "+Math.round(g/33)+" caixinhas.";
+    $("#hint").textContent=!W.goal?"":raw<100?"O mínimo é R$ 100.":raw>1e6?"O máximo é R$ 1.000.000.":raw!=g?"Vamos usar "+brl(g)+" (só valores inteiros).":"Serão cerca de "+Math.round(g/(g>=1e4?78:33))+" caixinhas.";
     document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.v==g))}
   if(st==1)b.disabled=!W.name.trim();
 }
@@ -697,6 +697,10 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#win").hidden)closeWin()});
 document.documentElement.dataset.t=S.theme;
+S.cofres.forEach(c=>{if(c.mx)return;c.mx=1;const all=c.v.map((x,i)=>i),un=all.filter(i=>!c.d[i]),rest=un.reduce((a,i)=>a+c.v[i],0);
+  if(c.goal<1e4||c.fin||rest<100||un.filter(i=>c.v[i]==200).length<un.length*.5)return;
+  const keep=all.filter(i=>c.d[i]),nv=mix(rest),mt={};keep.forEach((i,k)=>{if(c.mt&&c.mt[i])mt[k]=c.mt[i]});
+  c.v=keep.map(i=>c.v[i]).concat(nv);c.d=keep.map(i=>c.d[i]).concat(nv.map(()=>0));c.mt=mt});save();
 document.body.insertAdjacentHTML("beforeend",`<nav id="tabbar" class="nav" style="--i:0" hidden><i class="pill"></i>${[["inicio","home","Início"],["list","pig","Cofres"],["plan","cal","Planejamento"]].map(([x,i,l])=>`<button data-a="${x}" aria-pressed="false">${IC[i]}<b>${l}</b></button>`).join("")}</nav>`);
 document.addEventListener("pointerdown",()=>app.classList.remove("enter"));
 try{Capacitor.Plugins.StatusBar.hide()}catch(e){}
